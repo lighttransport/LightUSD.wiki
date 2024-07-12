@@ -3,7 +3,7 @@ usdShade currently does not declare the spec(the schema) for two-sided material(
 
 https://openusd.org/release/wp_usdshade.html
 
-So TinyUSDZ adds extra namespace 'back' to material binding to support two-sided material for a while.
+So TinyUSDZ adds a purpose(namespace) token 'back' to material binding to support two-sided material for a while.
 
 For example...
  

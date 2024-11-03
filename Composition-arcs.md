@@ -19,13 +19,15 @@ Sublayer's Stage(Layer) metadata is not loaded into the root Stage.
 
 Can specify Layer Offsets in Sublayer.
 
+PrimSpec's Specifier is ignored(`def`, `over`, `class`)
+
 The layer itself as first and strongest.
 (e.g. The root layer is first and strongest against sublayer)
 
 ### Pseudo code
 
 ```py
-def combine_prim(prim: Prim, src: Prim) -> [Prim]:
+def combine_prim(prim: PrimSpec, src: PrimSpec) -> [PrimSpec]:
    if prim.name != src.name:
       return
 
@@ -52,13 +54,13 @@ def combine_prim(prim: Prim, src: Prim) -> [Prim]:
    return prim
 
 
-def compose_subLayers(parent: Layer, sublayers: [str]) -> [Prim]
-   prims = parent.root_prims
+def compose_subLayers(parent: Layer, sublayers: [str]) -> [PrimSpec]
+   prims = parent.root_primspecs
 
    for sublayer_usd in sublayers:
       sublayer = load_usd(sublayer_usd)
       
-      # process sublayer first
+      # process sublayer's subLayer first
       sublayer_prims = compose_subLayers(sublayer, sublayer.sublayers)
 
       for sublayer_prim in sublayer_prims:
@@ -69,8 +71,9 @@ def compose_subLayers(parent: Layer, sublayers: [str]) -> [Prim]
       
    return prims
 
+
 input = load_usd(input_usd)
-root.prims = compose_subLayers(input, input.sublayers)
+root.primspecs = compose_subLayers(input, input.sublayers)
 root.metadata = input.metadata
 ```
 

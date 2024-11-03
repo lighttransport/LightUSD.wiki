@@ -19,7 +19,7 @@ Sublayer's Stage(Layer) metadata is not loaded into the root Stage.
 
 Can specify Layer Offsets in Sublayer.
 
-PrimSpec's Specifier is ignored(`def`, `over`, `class`)
+PrimSpec's Specifier(`def`, `over` or `class`) is **ignored**
 
 The layer itself as first and strongest.
 (e.g. The root layer is first and strongest against sublayer)

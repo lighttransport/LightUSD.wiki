@@ -13,7 +13,7 @@ Sublayer's Stage(Layer) metadata is not loaded into the root Stage.
 Can specify Layer Offsets in Sublayer.
 
 The layer itself as first and strongest.
-(e.g. The root layer is strongest against sublayer)
+(e.g. The root layer is first and strongest against sublayer)
 
 ### Pseudo code
 
@@ -46,13 +46,21 @@ def combine_prim(prim: Prim, src: Prim) -> [Prim]:
 
 
 def compose_subLayers(parent: Layer, sublayers: [str]) -> [Prim]
+   prims = parent.root_prims
+
    for sublayer_usd in sublayers:
       sublayer = load_usd(sublayer_usd)
       
       # process sublayer first
-      prims = compose_subLayers(sublayer, sublayer.sublayers)
+      sublayer_prims = compose_subLayers(sublayer, sublayer.sublayers)
 
-      T.B.W.
+      for sublayer_prim in sublayer_prims:
+         if prims.has(sublayer_prim.name):
+            prims[sublayer_prim.name] = combine_prim(prims[sublayer_prim.name], sublayer_prim)
+         else:
+            prims.append(sublayer_prim)
+      
+   return prims
 
 input = load_usd(input_usd)
 root.prims = compose_subLayers(input, input.sublayers)

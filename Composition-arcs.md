@@ -18,16 +18,14 @@ The layer itself as first and strongest.
 ### Pseudo code
 
 ```py
-def combine_prim(prim: Prim, src: Prim):
+def combine_prim(prim: Prim, src: Prim) -> [Prim]:
    if prim.name != src.name:
       return
 
    # if prim doesn't have typeName, set it from src's typeName
-   if prim.type is empty:
-      prim.type = src.type
+   if prim.typeName is empty:
+      prim.typeName = src.typeName
 
-   # recursively process Prim tree
-   for child in children:
 
    # append properties
    for src_prop in src.props:
@@ -44,8 +42,17 @@ def combine_prim(prim: Prim, src: Prim):
       if not prim.children.has(src_child.name):
          prim.children.append(src_child)           
    
-def compose_subLayers(parent, sublayers):
-   T.B.W.
+   return prim
+
+
+def compose_subLayers(parent: Layer, sublayers: [str]) -> [Prim]
+   for sublayer_usd in sublayers:
+      sublayer = load_usd(sublayer_usd)
+      
+      # process sublayer first
+      prims = compose_subLayers(sublayer, sublayer.sublayers)
+
+      T.B.W.
 
 input = load_usd(input_usd)
 root.prims = compose_subLayers(input, input.sublayers)

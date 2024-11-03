@@ -8,6 +8,13 @@ Include(merge) external layers(USD files) into the root Stage.
 
 Sublayer is evaluated in its appearance order. i.e, the first element in the 'subLayers' array is evaluated(included) firstly.
 
+```
+#usda 1.0
+( subLayers = [ @000.usda@, @001.usda@, @002.usda@ ] )
+
+# sublayer is evaluated in the following order: 000.usda, 001.usda, 002.usda.   
+```
+
 Sublayer's Stage(Layer) metadata is not loaded into the root Stage.
 
 Can specify Layer Offsets in Sublayer.

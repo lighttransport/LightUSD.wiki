@@ -17,7 +17,7 @@ The layer itself as first and strongest.
 
 ### Pseudo code
 
-```
+```py
 def combine_prim(prim: Prim, src: Prim):
    if prim.name != src.name:
       return

@@ -46,7 +46,7 @@ def combine_prim(prim: PrimSpec, src: PrimSpec) -> [PrimSpec]:
       if src.children.has(child_name):
          prim.children[child_name] = combine_prim(prim.children[child_name], src.children[child_name])
 
-   # append src's child prims
+   # append src's child primspec
    for src_child in src.children:
       if not prim.children.has(src_child.name):
          prim.children.append(src_child)           

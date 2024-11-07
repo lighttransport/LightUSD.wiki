@@ -1,5 +1,20 @@
 W.I.P
 
+## Evaluation order
+
+Composition op is resolved in the LIVRPS order(evaluate sublayer first)
+
+* Local(Sublayer)
+* Inherits
+* Variants
+* References
+* Payloads
+* Specializes
+
+https://remedy-entertainment.github.io/USDBook/terminology/LIVRPS.html
+https://openusd.org/release/glossary.html#livrps-strength-ordering
+
+
 ## Sublayers(LayerStack)
 
 https://openusd.org/release/glossary.html#usdglossary-sublayers
@@ -28,8 +43,7 @@ The layer itself as first and strongest.
 
 ```py
 def combine_prim(prim: PrimSpec, src: PrimSpec) -> [PrimSpec]:
-   if prim.name != src.name:
-      return
+   assert prim.name == src.name
 
    # if prim doesn't have typeName, set it from src's typeName
    if prim.typeName is empty:

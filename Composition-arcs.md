@@ -91,3 +91,32 @@ root.primspecs = compose_subLayers(input, input.sublayers)
 root.metadata = input.metadata
 ```
 
+## Inherits
+
+Prims can "inherit" other Prims(`class` or `def`. Strictly `class` should be allowed for 'base' Prims)
+
+Prims cannot inherit from an ancestor or descendant.
+(inherit Prim path must be a sibling of Prims or Prims in other Prims hierarchy) 
+
+```py
+def inherit_prim(prim: PrimSpec, base: PrimSpec) -> PrimSpec:
+   if strict_mode:
+      assert base.specifier == 'class'
+
+   prim = combine_prim(prim, base)
+
+   return prim
+
+
+root: Layer = ...
+
+# recursively traverse PrimSpec tree
+traverse primspec in root.primspecs:
+   if primspec.has_inherits:
+      assert primspec.inherits_primpath is not (ancestor or descendant of) primspec
+
+   src = root.find_prim(primspec.inherits_primpath)
+   primspec = inherit_prim(primspec, src)
+   
+
+```

@@ -93,15 +93,14 @@ root.metadata = input.metadata
 
 ## Inherits
 
-Prims can "inherit" other Prims(`class` or `def`. Strictly `class` should be allowed for 'base' Prims)
+Prims can "inherit" other Prims.
+Specifier(`class`, `over` or `def`) of 'base' Prims can be any.
 
 Prims cannot inherit from an ancestor or descendant.
 (inherit Prim path must be a sibling of Prims or Prims in other Prims hierarchy) 
 
 ```py
 def inherit_prim(prim: PrimSpec, base: PrimSpec) -> PrimSpec:
-   if strict_mode:
-      assert base.specifier == 'class'
 
    prim = combine_prim(prim, base)
 
@@ -115,8 +114,8 @@ traverse primspec in root.primspecs:
    if primspec.has_inherits:
       assert primspec.inherits_primpath is not (ancestor or descendant of) primspec
 
-   src = root.find_prim(primspec.inherits_primpath)
-   primspec = inherit_prim(primspec, src)
+      src = root.find_prim(primspec.inherits_primpath)
+      primspec = inherit_prim(primspec, src)
    
 
 ```

@@ -8,6 +8,11 @@ Building MSAN(MemorySanitizer) requires compiling all source code with msan supp
 * llvm runtime source codes(libcxx, libcxxabi, libunwind)
   * 19.1.0
 
+## References
+
+* https://stackoverflow.com/questions/56454026/building-libc-with-memorysanitizer-instrumentation-fails-due-to-memorysanitize
+* https://reviews.llvm.org/D112724
+
 ## Install clang(17 or later)
 
 Install clang. In ubuntu you may be able to install clang by

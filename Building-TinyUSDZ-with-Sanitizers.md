@@ -10,7 +10,13 @@ to cmake args
 
 # UBSan(Undefined sanitizer)
 
-T.B.W.
+Specify 
+
+```
+-DSANITIZE_UNDEFINED=1
+```
+
+to cmake args
 
 # TSAN(Thread sanitizer)
 

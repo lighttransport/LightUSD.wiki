@@ -12,6 +12,10 @@ to cmake args
 
 T.B.W.
 
+# TSAN(Thread sanitizer)
+
+T.B.W.
+
 # MSAN(Memory Sanitizer)
 
 Building TinyUSDZ with MSAN(MemorySanitizer) requires compiling all source code with msan support, including C++ STL(libcxx).

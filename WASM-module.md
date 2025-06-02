@@ -6,6 +6,10 @@ WASM module is being built with no thread support by default, so works without S
 
 We have a plan to make TinyUSDZ multithread, and provide WASM build with SharedArrayBuffer feature.
 
+## HTTPAssetResolver
+
+T.B.W.
+
 ## Three.js
 
 Currently we only support Three.js for demo .

@@ -10,7 +10,7 @@ https://github.com/lighttransport/tinyusdz/tree/dev/web
 WASM module is being built with no thread support by default, so works without SharedArrayBuffer feature.
 (e.g. static-site hosting service like Github Pages, where Cross-Origin isolation headers cannot be appended)
 
-We have a plan to make TinyUSDZ multithread, and provide WASM build with SharedArrayBuffer feature.
+We have a plan to make TinyUSDZ multithreaded, and provide WASM build with SharedArrayBuffer feature.
 
 ## HTTPAssetResolver
 

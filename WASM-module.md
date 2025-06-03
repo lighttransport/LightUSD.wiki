@@ -18,6 +18,24 @@ Currently we only support Three.js for demo .
 
 UsdPreviewSurface parameters are directly mapped to Three.js's MeshPhysicalMaterial material.
 
+| UsdPreviewSurface Parameter    | three.js MeshPhysicalMaterial Property | Notes                                                            |
+|-------------------------------|---------------------------------------|------------------------------------------------------------------|
+| diffuseColor                  | color                                 | Both define the base color/albedo.                               |
+| emissiveColor                 | emissive                              | For self-illumination.                                           |
+| roughness                     | roughness                             | Controls surface roughness.                                      |
+| metallic                     | metalness                             | Controls metallic appearance.                                    |
+| clearcoat                     | clearcoat                             | MeshPhysicalMaterial supports clearcoat.                         |
+| clearcoatRoughness            | clearcoatRoughness                    | MeshPhysicalMaterial supports clearcoatRoughness.                |
+| opacity                      | opacity                                | Set transparent = true if opacity < 1.                           |
+| ior (indexOfRefraction)       | ior                                   | Supported by MeshPhysicalMaterial (three.js r125+).              |
+| normal                        | normalMap                             | For normal mapping.                                              |
+| occlusion                     | aoMap                                 | Ambient occlusion.                                               |
+| displacement                  | displacementMap/ displacementScale    | Displacement mapping.                                            |
+
+**TODO**
+* Support specularWorkflow
+* Support refraction(refractive transmission)
+
 ### MaterialX
 
 TODO

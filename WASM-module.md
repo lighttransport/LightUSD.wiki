@@ -1,4 +1,10 @@
 
+## Project folder
+
+Located in `web` folder
+
+https://github.com/lighttransport/tinyusdz/tree/dev/web
+
 ## SharedArrayBuffer feature is not required.
 
 WASM module is being built with no thread support by default, so works without SharedArrayBuffer feature.

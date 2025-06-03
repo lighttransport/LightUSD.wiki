@@ -38,16 +38,15 @@ UsdPreviewSurface parameters are directly mapped to Three.js's MeshPhysicalMater
 | occlusion                     | aoMap                                 | Ambient occlusion. Texture only                                  |
 | displacement                  | displacementMap/ displacementScale    | Displacement mapping. Texture only                               |
 
-**NOTE**
-
-## Displacement map
+#### Note on  displacement mapping
 
 Mesh subdivision is not supported well. 
 To make displacement mapping work nicely, Meshes must be tessellated finely before creating USD, or tesselate in JavaScript layer.
  
-**TODO**
-* Support specularWorkflow
-* Support refraction(refractive transmission)
+#### TODO
+
+* [ ] Support specularWorkflow
+* [ ] Support refraction(refractive transmission)
 
 ### MaterialX
 

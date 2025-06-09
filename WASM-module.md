@@ -51,3 +51,9 @@ To make displacement mapping work nicely, Meshes must be tessellated finely befo
 ### MaterialX
 
 TODO
+
+## WASM binary size
+
+* 1.6 MB with `-Oz`
+  * 700 kb when gzipped
+* 6~7 MB with `-Oz` + ASYNCIFY

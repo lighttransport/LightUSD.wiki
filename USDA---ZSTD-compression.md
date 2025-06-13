@@ -1,0 +1,25 @@
+Many people like ASCII format.
+USDC binary(Crate format) is compact, but not human friendly.
+
+As of 2025, zstd is commonly used compression algorithm for generic data compression in terms of compression level and enc/dec speed.
+We'd like to say USDA + zstd compression is the practical way to handle USD file.
+
+## Example(DamagedHelmet)
+
+Use default setting for zstd compression level.
+
+### USDA: 1.7 MB
+
+DamagedHelmet.usda   : 21.11%   (1779190 => 375546 bytes, DamagedHelmet.usda.zst)
+
+### USDC: 484 KB
+
+DamagedHelmet.usdc   : 50.55%   (494728 => 250106 bytes, DamagedHelmet.usdc.zst)
+
+USDA + zstd compression achieves competitive file size against USDC(although USDC can be compressed further with USDC + zstd)
+
+## Faster ASCII parser + writer
+
+We need faster ASCII parser and writer to make USDA + zstd practical.
+TinyUSDZ project is trying to write faster ASCII parser and writer, inspired by simdjson https://github.com/simdjson/simdjson
+At the moment, we are getting 600~800 MB/s for parsing floating point array on DDR4 Ryzen 3900X single core.

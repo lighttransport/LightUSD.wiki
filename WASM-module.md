@@ -12,9 +12,22 @@ WASM module is being built with no thread support by default, so works without S
 
 We have a plan to make TinyUSDZ multithreaded, and provide WASM build with SharedArrayBuffer feature.
 
-## HTTPAssetResolver
+## FetchAssetResolver & EMAssetResolver
 
-T.B.W.
+Since it is impossible or quite difficult to call JS `fetch`(or other async function) to do async file read from C++(synchronous),
+we provide JavaScript/WASM specific FetchAssetResolver(JavaScript) and EMAssetResolver(C++).
+
+### How asset resolve in USD composition works
+
+* First list up asset paths for each composition op(subLayer, references, payload)
+* fetch asset(URI) and store it to memory
+* Set asset binary to EMAssetResolver(C++).
+* Use EMAssetResolver for AssetResolver in USD progressive composition(in C++).
+  * EMAssetResolver returns corresponding binary for given asset name.
+
+### Limitation
+
+* File(asset) must be read into memory a priori. So it may fail to load larger USD file. 
 
 ## Three.js
 
@@ -54,6 +67,6 @@ TODO
 
 ## WASM binary size
 
-* 1.6 MB with `-Oz`
-  * 700 kb when gzipped
+* 1.9 MB with `-Oz`
+  * 400 kb with zstd compression 
 * 6~7 MB with `-Oz` + ASYNCIFY

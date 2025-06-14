@@ -15,6 +15,11 @@ https://remedy-entertainment.github.io/USDBook/terminology/LIVRPS.html
 https://openusd.org/release/glossary.html#livrps-strength-ordering
 
 
+## References, Payload
+
+Root prim path in relation&attribute connection are replaced to dst Prim path. https://github.com/lighttransport/tinyusdz/issues/240
+
+
 ## Sublayers(LayerStack)
 
 https://openusd.org/release/glossary.html#usdglossary-sublayers

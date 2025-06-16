@@ -29,11 +29,17 @@ we provide JavaScript/WASM specific FetchAssetResolver(JavaScript) and EMAssetRe
 
 * File(asset) must be read into memory a priori. So it may fail to load larger USD file. 
 
-## Three.js
+## JS library
+
+* TinyUSDZLoader.js : USD loader, extends Three.js Loader class. Internally it imports WASM module.
+* TinyUSDZLoaderUtils.js : Material setup(also requires Three.js), etc.
+* TinyUSDZComposer.js : USD composition utils. Depends 'TinyUSDZLoader.js'
+
+### Three.js
 
 Currently we only support Three.js for demo .
 
-### UsdPreviewSurface
+#### UsdPreviewSurface
 
 UsdPreviewSurface parameters are directly mapped to Three.js's MeshPhysicalMaterial material.
 
@@ -66,6 +72,8 @@ To make displacement mapping work nicely, Meshes must be tessellated finely befo
 TODO
 
 ## WASM binary size
+
+as of 2025/Jun.
 
 * 1.9 MB with `-Oz`
   * 400 kb with zstd compression 

@@ -92,6 +92,16 @@ https://github.com/lighttransport/tinyusdz/actions/workflows/wasmPublish.yml
 
 Edit version and run workflow.
 
-TODO: cli command using curl 
+### CLI
+
+example 
+
+```
+$ curl -X POST \
+  -H "Authorization: token $GITHUB_TOKEN" \
+  -H "Accept: application/vnd.github.v3+json" \
+  https://api.github.com/repos/OWNER/REPO/actions/workflows/build-wasm.yml/dispatches \
+  -d '{"ref":"main","inputs":{"release_version":"v1.2.0"}}'
+```
 
 

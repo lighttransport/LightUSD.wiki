@@ -92,4 +92,6 @@ https://github.com/lighttransport/tinyusdz/actions/workflows/wasmPublish.yml
 
 Edit version and run workflow.
 
+TODO: cli command using curl 
+
 

@@ -80,3 +80,16 @@ as of 2025/Jun.
 * 1.9 MB with `-Oz`
   * 400 kb with zstd compression 
 * 6~7 MB with `-Oz` + ASYNCIFY
+
+
+## npm release(Developer only)
+
+Need to manually invoke Github Actions for npm publish.
+
+https://github.com/lighttransport/tinyusdz/actions/workflows/wasmPublish.yml
+
+![image](https://github.com/user-attachments/assets/ebc8e4b6-f0b9-4b5b-b508-ee43432d8160)
+
+Edit version and run workflow.
+
+

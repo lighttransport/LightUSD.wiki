@@ -29,6 +29,8 @@ We need faster ASCII parser and writer to make USDA + zstd practical.
 TinyUSDZ project is trying to write faster ASCII parser and writer, inspired by simdjson https://github.com/simdjson/simdjson
 At the moment, we are getting 600~800 MB/s for parsing floating point array on DDR4 Ryzen 3900X single core.
 
+https://github.com/lighttransport/tinyusdz/tree/fast-string/sandbox/parse_fp
+
 ## TODO: Compressing HDR textures
 
 HDR texture may be compressed with zstd. We haven't yet explored zstd use for HDR textures.

@@ -2,7 +2,7 @@ Many people like ASCII format.
 USDC binary(Crate format) is compact, but not human friendly.
 
 As of 2025, zstd is commonly used compression algorithm for generic data compression in terms of compression level and enc/dec speed.
-We'd like to say USDA + zstd compression is the practical way to handle USD file with compression.
+It can also compress USD scene well, so we'd like to propose USDA + zstd compression.
 
 ## Example(DamagedHelmet)
 
@@ -28,3 +28,8 @@ So we'll get a further compression using zstd compression.
 We need faster ASCII parser and writer to make USDA + zstd practical.
 TinyUSDZ project is trying to write faster ASCII parser and writer, inspired by simdjson https://github.com/simdjson/simdjson
 At the moment, we are getting 600~800 MB/s for parsing floating point array on DDR4 Ryzen 3900X single core.
+
+## TODO: Compressing HDR textures
+
+HDR texture may be compressed with zstd. We haven't yet explored zstd use for HDR textures.
+ 

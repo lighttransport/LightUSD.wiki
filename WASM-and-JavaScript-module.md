@@ -80,7 +80,7 @@ as of 2025/Jun.
 * 1.9 MB with `-Oz`
   * 400 kb with zstd compression 
 * 6~7 MB with `-Oz` + ASYNCIFY
-
+  * ASYNCIFY is not enabled since we made TinyUSDZ WASM module async-free
 
 ## npm release(Developer only)
 

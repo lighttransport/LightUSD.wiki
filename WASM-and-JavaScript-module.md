@@ -3,7 +3,7 @@
 
 Located in `web` folder
 
-https://github.com/lighttransport/tinyusdz/tree/dev/web
+https://github.com/lighttransport/tinyusdz/tree/release/web
 
 Use Emscripten to build WASM/JS module.
 

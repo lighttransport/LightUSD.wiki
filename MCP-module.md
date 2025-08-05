@@ -42,4 +42,7 @@ Use `mcp-remote` to map StdinTransport to HttpTransport
 
 You can omit `-y` args if you already installed `mcp-remote` package.
 
-You 
+## Registering assets
+
+Use `store_asset` Tools call to store USD asset.
+See `<tinyusdz>/web/mcp-server/setup-assets.js` for details.

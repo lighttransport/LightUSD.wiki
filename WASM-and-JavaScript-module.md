@@ -37,6 +37,51 @@ we provide JavaScript/WASM specific FetchAssetResolver(JavaScript) and EMAssetRe
 * TinyUSDZLoaderUtils.js : Material setup(also requires Three.js), etc.
 * TinyUSDZComposer.js : USD composition utils. Depends 'TinyUSDZLoader.js'
 
+## memory64
+
+You can use memory64 build of tinyusdz JS/WASM module.
+
+```js
+  function checkMemory64Support() {
+      try {
+          // Try creating a 64-bit memory
+          const memory = new WebAssembly.Memory({
+              initial: 1,
+              maximum: 65536,
+              index: 'i64'  // This specifies 64-bit indexing
+          });
+          return true;
+      } catch (e) {
+          return false;
+      }
+  }
+
+  const loader = new TinyUSDZLoader();
+  const memory64 = checkMemory64Support();
+  await loader.init({useMemory64: memory64});
+```
+
+Max memory size is set to 8GB in 64bit build.
+
+## Memory limit feature on USD load.
+
+JS/WASM supports memory limit feature to load USD(USDA or USDC). Assets(e.g. textures) are excluded in this limitation feature.
+
+
+```
+  // limits up to 100MB(after USD data is decoded)
+  loader.setMaxMemoryLimitMB(100);
+```
+
+Currently, heap buffer consumes 10x ~ 20x of input USD file.
+(USD file data(or DataURI) itself, Parsed USD data, USD data in memory, Geom data for rasterizer, etc).
+
+For example, 180 MB of suzanne-subd-lv6.usdc file,
+
+https://github.com/lighttransport/tinyusdz-assets
+
+JS engine(V8) consumes roughly 5 GB of heap buffer at max.
+
 ### Three.js
 
 Currently we only support Three.js for demo .

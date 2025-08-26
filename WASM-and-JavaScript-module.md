@@ -69,7 +69,7 @@ JS/WASM supports memory limit feature to load USD(USDA or USDC). Assets(e.g. tex
 
 
 ```
-  // limits up to 100MB(after USD data is decoded)
+  // limits up to 100MB(during USD data is parsed)
   loader.setMaxMemoryLimitMB(100);
 ```
 

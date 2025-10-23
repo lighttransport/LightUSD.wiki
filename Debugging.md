@@ -18,3 +18,7 @@ Example
 $ TINYUSDZ_ENABLE_DCOUT=1 tusdcat input.usdc
 ```
 
+### NOTE
+
+If tinyusdz is being built with production setting, `DCOUT` macro is disabled at compile time.
+

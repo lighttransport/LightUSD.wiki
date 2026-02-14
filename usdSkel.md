@@ -1,32 +1,52 @@
+This note summarizes the **USD spec** evaluation and the **Blender import** evaluation for skinned meshes.
+The equations are written with **generic prim names** so they can be applied to any skinned asset.
 
- From the OpenUSD source code (utils.cpp, skeletonQuery.cpp, bakeSkinning.cpp):                              
-                                                                                                              
-  skinnedPoint = Σ(w_i * skinningXform[i] * geomBindTransform * localPoint)                                   
-                                                                                                              
-  Where:                                                                                                      
-  - skinningXform[i] = inv(bindTransforms[i]) * jointSkelTransform[i]                                         
-  - jointSkelTransform[i] = concatenated joint transform in skeleton space (from UsdSkelConcatJointTransforms)
-  - bindTransforms[i] = world-space bind pose of joint i (from Skeleton.bindTransforms)                       
-  - geomBindTransform = world-space transform of the skinned mesh at bind time (from                          
-  primvars:skel:geomBindTransform)                                                                            
-                                                                                                              
-  The result is in skeleton space
+## Notation
 
-Per the UsdSkel spec (schemas.dox line ~720):                                            
-                                                                                                              
-  "When a primitive is skinned, any transform on the prim authored by way of the typical UsdGeomXformable     
-  schema has no effect on the rendered results. Skinned geometry primitives are rendered in skeleton space."  
-                                                                                                              
-  The mesh's own xformOps are ignored for skinned prims. Instead,     
-  geomBindTransform encodes where the mesh was in world space at bind time.                                   
-                                                                                                              
-  However, when baking skinned results back to gprim local space (as done in bakeSkinning.cpp), the mesh's    
-  world transform IS used:                                                                                    
-                                                                                                              
-  // bakeSkinning.cpp:1543-1556                                                                               
-  // localSkinnedPoint = skelSkinnedPoint * skelLocalToWorld * inv(gprimLocalToWorld)                         
-  const GfMatrix4d skelToGprimXform =                                                                         
-      skelLocalToWorldXform * _localToWorldXform.GetInverse();                                                
-                                                                                                              
-  So gprimLocalToWorld is used to transform results back into  
-  the mesh's local space for storage/export, but NOT for final rendered positioning.
+- `p_local` : mesh point in **mesh-local space** (as stored in the Mesh prim)
+- `G` : `primvars:skel:geomBindTransform` on the Mesh prim (world-space bind transform)
+- `w_i` : skin weight for joint `i`
+- `J_i(t)` : joint **skeleton-space** transform for joint `i` at time `t`
+- `B_i` : `bindTransforms[i]` from the Skeleton (world-space bind pose)
+- `S(t)` : Skeleton prim **world transform** at time `t` (a.k.a. `skelLocalToWorldTransform`)
+
+- `M_meshLocal` : mesh prim's authored xformOps (mesh-local Xform)
+- `M_parentBelowSkel` : any parent Xforms **below** the SkelRoot that are ancestors of the mesh
+- `M_parentAboveSkel` : any ancestors of the Skeleton prim (including SkelRoot if it is an ancestor)
+
+---
+
+## USD-Spec Evaluation (Correct)
+
+In USD, **skinned prim xformOps are ignored**. The only transforms participating in skinning are:
+`geomBindTransform`, joint transforms, and the Skeleton prim's world transform.
+
+### Skinning transform per joint
+
+```
+K_i(t) = inv(B_i) * J_i(t)
+```
+
+### Skinned point in skeleton space
+
+```
+p_skel(t) = Σ_i [ w_i * K_i(t) * G * p_local ]
+```
+
+### Final world-space point
+
+```
+p_world(t) = S(t) * p_skel(t)
+```
+
+### Expanded
+
+```
+p_world(t) = S(t) * Σ_i [ w_i * inv(B_i) * J_i(t) * G * p_local ]
+```
+
+**Important:**
+- `M_meshLocal` and `M_parentBelowSkel` are **ignored** for skinned rendering.
+- `S(t)` includes any ancestors of the **Skeleton prim**, which may include a SkelRoot if it is an ancestor of the Skeleton.
+
+---
